@@ -19,7 +19,7 @@ func main() {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, map[string]string{"status": "ok"})
+		http.Error(w, "intentionally broken health for rollback test", http.StatusInternalServerError)
 	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, map[string]string{"name": "izu-sample-ok", "status": "ok"})
