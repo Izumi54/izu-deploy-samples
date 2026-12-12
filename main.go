@@ -20,7 +20,7 @@ func main() {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-		time.Sleep(5 * time.Second)
+		time.Sleep(2 * time.Second)
 		writeJSON(w, map[string]string{"status": "ok", "note": "slow but healthy"})
 	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
