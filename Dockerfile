@@ -1,11 +1,10 @@
-FROM node:20-alpine
+FROM golang:alpine AS build
+WORKDIR /src
+COPY go.mod ./
+COPY main.go ./
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /appserver .
 
-WORKDIR /app
-COPY package.json ./
-RUN npm install --omit=dev
-COPY src ./src
-
-ENV PORT=3000
+FROM scratch
+COPY --from=build /appserver /appserver
 EXPOSE 3000
-
-CMD ["node", "src/app.js"]
+ENTRYPOINT ["/appserver"]
