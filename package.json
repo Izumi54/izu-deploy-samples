@@ -1,0 +1,12 @@
+{
+  "name": "izu-sample-vuln",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/app.js",
+    "test": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
